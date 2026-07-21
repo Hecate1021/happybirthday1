@@ -3,7 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy Birthday!</title>
+    <title>Happy Birthday, Allyssa!</title>
+    
+    <!-- Fixes the favicon 404 error by using a Party Popper emoji! -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎉</text></svg>">
     
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -52,10 +55,11 @@
         
         /* Glassmorphism */
         .glass {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
         }
         body.light-theme .glass {
             background: rgba(255, 255, 255, 0.6);
@@ -87,21 +91,20 @@
         /* Loading Screen */
         #loader {
             position: fixed; inset: 0; background: #0f172a; z-index: 10000;
-            display: flex; justify-content: center; align-items: center; transition: opacity 0.5s ease;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; transition: opacity 0.5s ease;
         }
 
         /* Animated Balloons */
         .balloon {
             position: absolute; 
             bottom: -150px; 
-            opacity: 0.9;
+            opacity: 0.8;
             animation: floatUp var(--duration) ease-in infinite;
             border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
             box-shadow: inset -5px -5px 15px rgba(0,0,0,0.2);
             display: flex;
             justify-content: center;
         }
-        /* The little knot at the bottom of the balloon */
         .balloon::after {
             content: "";
             position: absolute;
@@ -113,7 +116,7 @@
         }
         
         .lantern {
-            position: absolute; bottom: -100px; opacity: 0.8;
+            position: absolute; bottom: -100px; opacity: 0.7;
             animation: floatUp var(--duration) ease-in infinite;
             border-radius: 10px;
         }
@@ -125,22 +128,22 @@
         }
 
         /* Gift Box */
-        .gift-box { position: relative; width: 150px; height: 150px; cursor: pointer; transition: transform 0.3s; }
+        .gift-box { position: relative; width: 140px; height: 140px; cursor: pointer; transition: transform 0.3s; margin: 0 auto; }
         .gift-box:hover { transform: scale(1.05); }
-        .gift-bottom { width: 150px; height: 110px; background: #be185d; position: absolute; bottom: 0; border-radius: 5px; box-shadow: inset -10px -10px 20px rgba(0,0,0,0.2); }
-        .gift-top { width: 160px; height: 40px; background: #9d174d; position: absolute; top: 0; left: -5px; border-radius: 5px; transition: transform 0.5s ease; z-index: 2; box-shadow: 0 5px 10px rgba(0,0,0,0.3); }
-        .gift-ribbon-v { width: 30px; height: 100%; background: #fbbf24; position: absolute; left: 60px; z-index: 1; }
-        .gift-ribbon-h { width: 100%; height: 30px; background: #fbbf24; position: absolute; top: 40px; z-index: 1; }
+        .gift-bottom { width: 140px; height: 100px; background: #be185d; position: absolute; bottom: 0; border-radius: 5px; box-shadow: inset -10px -10px 20px rgba(0,0,0,0.2); }
+        .gift-top { width: 150px; height: 35px; background: #9d174d; position: absolute; top: 5px; left: -5px; border-radius: 5px; transition: transform 0.5s ease; z-index: 2; box-shadow: 0 5px 10px rgba(0,0,0,0.3); }
+        .gift-ribbon-v { width: 26px; height: 100%; background: #fbbf24; position: absolute; left: 57px; z-index: 1; }
+        .gift-ribbon-h { width: 100%; height: 26px; background: #fbbf24; position: absolute; top: 40px; z-index: 1; }
         .gift-box.open .gift-top { transform: translateY(-50px) rotate(15deg) scale(1.1); opacity: 0; }
         
         #hidden-message { display: none; opacity: 0; transition: opacity 1s; }
         #hidden-message.show { display: block; opacity: 1; }
 
         /* Floating Animation */
-        .float-anim { animation: float 6s ease-in-out infinite; }
+        .float-anim { animation: float 4s ease-in-out infinite; }
         @keyframes float {
             0% { transform: translateY(0px); }
-            50% { transform: translateY(-20px); }
+            50% { transform: translateY(-15px); }
             100% { transform: translateY(0px); }
         }
     </style>
@@ -149,11 +152,9 @@
 
     <!-- Loading Screen -->
     <div id="loader">
-        <div class="text-center">
-            <i class="fas fa-birthday-cake text-6xl text-brand-gold float-anim mb-4"></i>
-            <h2 class="text-2xl font-playfair text-white">Preparing Your Surprise...</h2>
-            <p class="text-sm opacity-60 mt-4">(Click anywhere if it doesn't load)</p>
-        </div>
+        <i class="fas fa-birthday-cake text-6xl text-brand-gold float-anim mb-4"></i>
+        <h2 class="text-2xl font-playfair text-white text-center">Preparing Your Surprise...</h2>
+        <p class="text-sm opacity-60 mt-4 text-center">(Click anywhere if it doesn't load)</p>
     </div>
 
     <!-- Custom Cursor -->
@@ -164,82 +165,75 @@
     <div id="progress-bar"></div>
 
     <!-- Floating Controls -->
-    <div class="fixed top-6 right-6 z-50 flex gap-4">
-        
-        <button id="music-toggle" class="glass w-12 h-12 rounded-full flex items-center justify-center hover:scale-110 transition-transform">
+    <div class="fixed top-6 right-6 z-50 flex gap-3">
+    
+        <button id="music-toggle" class="glass w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center hover:scale-110 transition-transform">
             <i class="fas fa-music text-brand-pink"></i>
         </button>
     </div>
     
-    <!-- AUDIO FILE HERE: autoplay attribute added -->
+    <!-- AUDIO FILE HERE -->
     <audio id="bg-music" loop autoplay>
         <source src="1.mp3" type="audio/mpeg">
     </audio>
 
-    <!-- Landing Section with Balloons -->
-    <section id="hero" class="min-h-screen relative flex items-center justify-center overflow-hidden">
-        <!-- The JS will generate the balloons inside this container -->
+    <!-- Landing Section -->
+    <section id="hero" class="h-screen relative flex flex-col items-center justify-center overflow-hidden">
         <div id="balloons-container" class="absolute inset-0 z-0 pointer-events-none"></div>
         
-        <div class="text-center z-10 px-4 glass p-10 rounded-3xl" data-aos="zoom-in" data-aos-duration="1500">
-            <h1 class="text-5xl md:text-7xl font-bold mb-4 text-brand-gold drop-shadow-[0_5px_5px_rgba(0,0,0,0.5)]">
+        <div class="text-center z-10 px-6 glass p-10 md:p-12 rounded-3xl mx-4 max-w-3xl" data-aos="zoom-in" data-aos-duration="1200">
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold mb-4 text-brand-gold drop-shadow-[0_4px_4px_rgba(0,0,0,0.5)]">
                 Happy Birthday, Allyssa! 🎉
             </h1>
-            <p class="text-xl md:text-2xl mb-8 font-light max-w-2xl mx-auto">Today is all about celebrating someone truly amazing.</p>
+            <p class="text-lg md:text-xl font-light mb-8">Today is all about celebrating someone truly amazing.</p>
             
-            <!-- Button 1: Goes to Message -->
             <a href="#message" class="inline-block bg-brand-gold text-slate-900 font-semibold px-8 py-4 rounded-full hover:shadow-[0_0_20px_rgba(251,191,36,0.6)] transition-all hover:-translate-y-1">
-                Open Your Message <i class="fas fa-arrow-down ml-2 animate-bounce"></i>
+                Read Your Message <i class="fas fa-arrow-down ml-2 animate-bounce"></i>
             </a>
         </div>
     </section>
 
     <!-- Section 1: Birthday Message -->
-    <!-- Added flex-col here so the button stacks below the card -->
-    <section id="message" class="py-20 px-4 min-h-[60vh] flex flex-col items-center justify-center relative overflow-hidden">
+    <section id="message" class="py-16 md:py-24 px-4 flex flex-col items-center justify-center relative overflow-hidden">
         
-        <!-- Added mb-12 here for spacing between the card and the button -->
-        <div class="glass max-w-4xl mx-auto p-10 md:p-16 rounded-3xl relative z-10 mb-12" data-aos="fade-up">
-            <i class="fas fa-quote-left text-4xl text-brand-pink mb-6 opacity-50"></i>
-            <p id="typewriter" class="text-2xl md:text-3xl font-playfair leading-relaxed text-center min-h-[120px]"></p>
-            <i class="fas fa-quote-right text-4xl text-brand-pink mt-6 opacity-50 float-right"></i>
+        <div class="glass max-w-3xl mx-auto p-8 md:p-12 rounded-3xl relative z-10 w-full mb-12" data-aos="fade-up">
+            <i class="fas fa-quote-left text-3xl text-brand-pink mb-4 opacity-40"></i>
+            <p id="typewriter" class="text-xl md:text-2xl font-playfair leading-relaxed text-center min-h-[100px] md:min-h-[80px]"></p>
+            <i class="fas fa-quote-right text-3xl text-brand-pink mt-4 opacity-40 float-right"></i>
         </div>
         
-        <!-- Button 2: Fixed href="#surprise" and added z-10 -->
         <a href="#surprise" class="inline-block bg-brand-gold text-slate-900 font-semibold px-8 py-4 rounded-full hover:shadow-[0_0_20px_rgba(251,191,36,0.6)] transition-all hover:-translate-y-1 z-10" data-aos="fade-up" data-aos-delay="300">
             Open Your Surprise <i class="fas fa-arrow-down ml-2 animate-bounce"></i>
         </a>
     </section>
 
-    
-   <!-- Special Surprise Section -->
-    <section id="surprise" class="py-32 px-4 flex flex-col items-center justify-center min-h-screen relative overflow-hidden">
-        <h2 class="text-3xl md:text-4xl mb-12 text-center" data-aos="fade-down">I got you a little something...</h2>
+    <!-- Special Surprise Section -->
+    <section id="surprise" class="py-16 md:py-24 px-4 flex flex-col items-center justify-center min-h-screen relative overflow-hidden">
+        <h2 class="text-2xl md:text-4xl mb-10 text-center font-playfair" data-aos="fade-down">I got you a little something...</h2>
         
-        <div class="gift-box float-anim" id="gift" data-aos="zoom-in">
-            <div class="gift-bottom"></div>
-            <div class="gift-ribbon-v"></div>
-            <div class="gift-ribbon-h"></div>
-            <div class="gift-top"></div>
+        <div class="text-center z-20" data-aos="zoom-in">
+            <div class="gift-box float-anim" id="gift">
+                <div class="gift-bottom"></div>
+                <div class="gift-ribbon-v"></div>
+                <div class="gift-ribbon-h"></div>
+                <div class="gift-top"></div>
+            </div>
+            <p class="mt-6 text-xs md:text-sm opacity-50 tracking-widest uppercase font-semibold">(Click to open)</p>
         </div>
-        <p class="mt-8 text-sm opacity-60 tracking-widest uppercase">(Click to open)</p>
 
-        <!-- Hidden message now contains the button to scroll to the ending -->
-        <div id="hidden-message" class="text-center mt-12 max-w-2xl glass p-10 rounded-3xl relative z-20">
-            <h3 class="text-3xl md:text-5xl font-playfair text-brand-gold mb-8">Never stop smiling, never stop being you. ❤️</h3>
-            <p class="text-xl mb-8"></p>
+        <div id="hidden-message" class="text-center mt-10 max-w-2xl glass p-8 md:p-10 rounded-3xl relative z-20 mx-4 w-full">
+            <h3 class="text-2xl md:text-4xl font-playfair text-brand-gold mb-6">Never stop smiling, never stop being you. ❤️</h3>
             
-            <!-- Button to scroll to the ending section -->
-            <a href="#ending" class="inline-block bg-brand-pink text-white font-semibold px-8 py-4 rounded-full hover:shadow-[0_0_20px_rgba(190,24,93,0.6)] transition-all hover:-translate-y-1">
+            <a href="#ending" class="inline-block bg-brand-pink text-white font-semibold px-8 py-4 rounded-full hover:shadow-[0_0_20px_rgba(190,24,93,0.6)] transition-all hover:-translate-y-1 mt-4">
                 Make a Wish <i class="fas fa-sparkles ml-2 animate-pulse"></i>
             </a>
         </div>
     </section>
 
     <!-- Ending Section -->
-    <section id="ending" class="py-32 px-4 min-h-[70vh] flex flex-col items-center justify-center relative bg-black/50">
+    <section id="ending" class="py-24 px-4 flex flex-col items-center justify-center relative bg-black/20 border-t border-white/5 min-h-[70vh]">
         <div id="lanterns-container" class="absolute inset-0 overflow-hidden z-0 pointer-events-none"></div>
-        <h1 class="text-6xl md:text-8xl font-playfair font-bold text-center z-10 drop-shadow-[0_0_30px_rgba(251,191,36,0.8)] text-brand-gold" data-aos="zoom-in-up">
+        <h1 class="text-4xl md:text-6xl lg:text-7xl font-playfair font-bold text-center z-10 drop-shadow-[0_0_20px_rgba(251,191,36,0.6)] text-brand-gold" data-aos="zoom-in-up">
             May all your dreams come true!
         </h1>
         <p class="mt-8 z-10 text-xl font-light tracking-widest uppercase">Happy Birthday</p>
@@ -248,7 +242,6 @@
     <!-- Scripts -->
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-    <!-- Removed GSAP script to prevent hidden text conflicts -->
 
     <script>
         // Audio and Autoplay Logic
@@ -257,6 +250,7 @@
         let isPlaying = false;
 
         const updateMusicIcon = () => {
+            if (!musicBtn) return;
             if (isPlaying) {
                 musicBtn.innerHTML = '<i class="fas fa-volume-up text-brand-gold"></i>';
             } else {
@@ -265,11 +259,12 @@
         };
 
         const attemptPlayMusic = () => {
+            if (!bgMusic) return;
             bgMusic.play().then(() => {
                 isPlaying = true;
                 updateMusicIcon();
-            }).catch((error) => {
-                console.log("Browser blocked autoplay. Waiting for user interaction.");
+            }).catch(() => {
+                // If browser blocks autoplay, wait for the first user interaction
                 document.body.addEventListener('click', () => {
                     if (!isPlaying) {
                         bgMusic.play();
@@ -280,90 +275,106 @@
             });
         };
 
-        // 1. Remove Loader & Start Music
+        // 1. Loader & Initialization
         window.addEventListener('load', () => {
             const loader = document.getElementById('loader');
             
-            loader.addEventListener('click', () => {
-                loader.style.opacity = '0';
-                setTimeout(() => { loader.style.display = 'none'; }, 500);
-            });
+            if (loader) {
+                loader.addEventListener('click', () => {
+                    loader.style.opacity = '0';
+                    setTimeout(() => { loader.style.display = 'none'; }, 500);
+                });
 
-            setTimeout(() => {
-                loader.style.opacity = '0';
                 setTimeout(() => {
-                    loader.style.display = 'none';
-                    attemptPlayMusic();
-                }, 500);
-            }, 1000); 
+                    loader.style.opacity = '0';
+                    setTimeout(() => {
+                        loader.style.display = 'none';
+                        attemptPlayMusic();
+                    }, 500);
+                }, 800);
+            } else {
+                attemptPlayMusic();
+            }
         });
 
-        // 2. Initialize AOS (Animate on Scroll)
+        // 2. Initialize AOS
         AOS.init({
-            duration: 1000,
+            duration: 800,
             once: true,
-            offset: 100
+            offset: 50
         });
 
         // 3. Custom Cursor
         const cursorDot = document.querySelector('.cursor-dot');
         const cursorOutline = document.querySelector('.cursor-outline');
-        window.addEventListener('mousemove', (e) => {
-            const posX = e.clientX;
-            const posY = e.clientY;
-            cursorDot.style.left = `${posX}px`;
-            cursorDot.style.top = `${posY}px`;
-            
-            cursorOutline.animate({
-                left: `${posX}px`,
-                top: `${posY}px`
-            }, { duration: 500, fill: "forwards" });
-        });
+        
+        if (cursorDot && cursorOutline) {
+            window.addEventListener('mousemove', (e) => {
+                const posX = e.clientX;
+                const posY = e.clientY;
+                cursorDot.style.left = `${posX}px`;
+                cursorDot.style.top = `${posY}px`;
+                
+                cursorOutline.animate({
+                    left: `${posX}px`,
+                    top: `${posY}px`
+                }, { duration: 300, fill: "forwards" }); 
+            });
 
-        document.querySelectorAll('a, button, .gift-box').forEach(el => {
-            el.addEventListener('mouseenter', () => {
-                cursorOutline.style.width = '60px';
-                cursorOutline.style.height = '60px';
-                cursorOutline.style.backgroundColor = 'rgba(251, 191, 36, 0.1)';
+            document.querySelectorAll('a, button, .gift-box').forEach(el => {
+                el.addEventListener('mouseenter', () => {
+                    cursorOutline.style.width = '50px';
+                    cursorOutline.style.height = '50px';
+                    cursorOutline.style.backgroundColor = 'rgba(251, 191, 36, 0.15)';
+                    cursorOutline.style.borderColor = 'transparent';
+                });
+                el.addEventListener('mouseleave', () => {
+                    cursorOutline.style.width = '40px';
+                    cursorOutline.style.height = '40px';
+                    cursorOutline.style.backgroundColor = 'transparent';
+                    cursorOutline.style.borderColor = 'rgba(251, 191, 36, 0.5)';
+                });
             });
-            el.addEventListener('mouseleave', () => {
-                cursorOutline.style.width = '40px';
-                cursorOutline.style.height = '40px';
-                cursorOutline.style.backgroundColor = 'transparent';
-            });
-        });
+        }
 
         // 4. Scroll Progress Bar
         window.addEventListener('scroll', () => {
-            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-            const scrolled = (winScroll / height) * 100;
-            document.getElementById('progress-bar').style.width = scrolled + '%';
+            const progressBar = document.getElementById('progress-bar');
+            if (progressBar) {
+                const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+                const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrolled = (winScroll / height) * 100;
+                progressBar.style.width = scrolled + '%';
+            }
         });
 
-        // 5. Manual Audio Player Toggle
-        musicBtn.addEventListener('click', (e) => {
-            e.stopPropagation(); 
-            if(isPlaying) {
-                bgMusic.pause();
-            } else {
-                bgMusic.play().catch(e => console.log("Audio play failed:", e));
-            }
-            isPlaying = !isPlaying;
-            updateMusicIcon();
-        });
+        // 5. Audio Toggle
+        if (musicBtn) {
+            musicBtn.addEventListener('click', (e) => {
+                e.stopPropagation(); 
+                if(isPlaying) {
+                    bgMusic.pause();
+                } else {
+                    bgMusic.play().catch(e => console.log("Audio play failed:", e));
+                }
+                isPlaying = !isPlaying;
+                updateMusicIcon();
+            });
+        }
 
         // 6. Theme Toggle
         const themeBtn = document.getElementById('theme-toggle');
-        themeBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            document.body.classList.toggle('light-theme');
-            if(document.body.classList.contains('light-theme')) {
-                themeBtn.innerHTML = '<i class="fas fa-sun text-brand-gold"></i>';
-            } else {
-                themeBtn.innerHTML = '<i class="fas fa-moon text-brand-gold"></i>';
-            }
-        });
+        if (themeBtn) {
+            themeBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                document.body.classList.toggle('light-theme');
+                if(document.body.classList.contains('light-theme')) {
+                    themeBtn.innerHTML = '<i class="fas fa-sun text-brand-gold"></i>';
+                } else {
+                    themeBtn.innerHTML = '<i class="fas fa-moon text-brand-gold"></i>';
+                }
+            });
+        }
 
         // 7. Typewriter Effect Logic
         const messageText = "I wanted to take a moment to remind you how truly special you are. The world is a brighter, kinder, and much more fun place because you are in it. Wishing you a year ahead filled with all the success, love, and happiness you deserve.";
@@ -371,111 +382,113 @@
         let isTyping = false;
         
         const typeWriter = () => {
-            if (i < messageText.length) {
-                document.getElementById("typewriter").innerHTML += messageText.charAt(i);
+            const twElement = document.getElementById("typewriter");
+            if (twElement && i < messageText.length) {
+                twElement.innerHTML += messageText.charAt(i);
                 i++;
-                setTimeout(typeWriter, 50);
+                setTimeout(typeWriter, 35);
             }
         };
 
-        const observer = new IntersectionObserver((entries) => {
-            if(entries[0].isIntersecting && !isTyping) {
-                isTyping = true;
-                setTimeout(typeWriter, 500); 
-            }
-        }, { threshold: 0.5 });
-        observer.observe(document.getElementById('message'));
+        const messageSection = document.getElementById('message');
+        if (messageSection) {
+            const observer = new IntersectionObserver((entries) => {
+                if(entries[0].isIntersecting && !isTyping) {
+                    isTyping = true;
+                    setTimeout(typeWriter, 300); 
+                }
+            }, { threshold: 0.5 });
+            observer.observe(messageSection);
+        }
 
-        // 8. Generate Floating Elements (Balloons & Lanterns)
+        // 8. Generate Floating Elements
         const createFloatingElements = (containerId, type, colors, amount) => {
             const container = document.getElementById(containerId);
+            if (!container) return;
+            
             for(let j = 0; j < amount; j++) {
                 const el = document.createElement('div');
                 el.classList.add(type);
                 
-                // Color & Size
                 const color = colors[Math.floor(Math.random() * colors.length)];
                 el.style.backgroundColor = color;
                 
                 if (type === 'balloon') {
-                    const size = Math.random() * 30 + 40; // 40px to 70px
+                    const size = Math.random() * 25 + 35;
                     el.style.width = `${size}px`;
                     el.style.height = `${size * 1.25}px`;
                     
-                    // Add the balloon string
                     const string = document.createElement('div');
                     string.style.position = 'absolute';
-                    string.style.width = '2px';
-                    string.style.height = '60px';
-                    string.style.backgroundColor = 'rgba(255,255,255,0.4)';
-                    string.style.bottom = '-65px';
+                    string.style.width = '1px';
+                    string.style.height = '50px';
+                    string.style.backgroundColor = 'rgba(255,255,255,0.3)';
+                    string.style.bottom = '-55px';
                     el.appendChild(string);
                 } else {
-                    // Lanterns
-                    const size = Math.random() * 20 + 20;
+                    const size = Math.random() * 15 + 20;
                     el.style.width = `${size}px`;
                     el.style.height = `${size * 1.2}px`;
-                    el.style.backgroundColor = color;
                 }
                 
-                // Position and Animation Timing
                 el.style.left = `${Math.random() * 95}%`;
-                el.style.setProperty('--duration', `${Math.random() * 12 + 6}s`);
+                el.style.setProperty('--duration', `${Math.random() * 10 + 6}s`);
                 el.style.animationDelay = `${Math.random() * 5}s`;
                 
                 container.appendChild(el);
             }
         }
         
-        // Generate the enhanced balloons and lanterns
-        createFloatingElements('balloons-container', 'balloon', ['#be185d', '#ec4899', '#8b5cf6', '#3b82f6', '#f59e0b', '#10b981'], 20);
-        createFloatingElements('lanterns-container', 'lantern', ['#fbbf24', '#ffedd5', '#fef3c7'], 25);
+        createFloatingElements('balloons-container', 'balloon', ['#be185d', '#ec4899', '#8b5cf6', '#3b82f6', '#f59e0b', '#10b981'], 15);
+        createFloatingElements('lanterns-container', 'lantern', ['#fbbf24', '#ffedd5', '#fef3c7'], 20);
 
         // 9. Gift Box & Confetti Logic
         const giftBox = document.getElementById('gift');
         const hiddenMessage = document.getElementById('hidden-message');
         let opened = false;
 
-        giftBox.addEventListener('click', (e) => {
-            if(opened) return;
-            opened = true;
-            
-            giftBox.classList.add('open');
-            
-            setTimeout(() => {
-                hiddenMessage.classList.add('show');
-            }, 600);
+        if (giftBox && hiddenMessage) {
+            giftBox.addEventListener('click', (e) => {
+                if(opened) return;
+                opened = true;
+                
+                giftBox.classList.add('open');
+                
+                setTimeout(() => {
+                    hiddenMessage.classList.add('show');
+                }, 500);
 
-            // Confetti Explosion
-            const duration = 3 * 1000;
-            const animationEnd = Date.now() + duration;
-            const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+                // Confetti Explosion
+                const duration = 2.5 * 1000;
+                const animationEnd = Date.now() + duration;
+                const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
 
-            function randomInRange(min, max) {
-                return Math.random() * (max - min) + min;
-            }
-
-            const interval = setInterval(function() {
-                const timeLeft = animationEnd - Date.now();
-
-                if (timeLeft <= 0) {
-                    return clearInterval(interval);
+                function randomInRange(min, max) {
+                    return Math.random() * (max - min) + min;
                 }
 
-                const particleCount = 50 * (timeLeft / duration);
-                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
-                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
-            }, 250);
-            
-            setTimeout(() => {
-                 confetti({
-                    particleCount: 150,
-                    spread: 100,
-                    origin: { y: 0.6 },
-                    colors: ['#fbbf24', '#be185d', '#4c1d95']
-                });
-            }, 200);
-        });
+                const interval = setInterval(function() {
+                    const timeLeft = animationEnd - Date.now();
+
+                    if (timeLeft <= 0) {
+                        return clearInterval(interval);
+                    }
+
+                    const particleCount = 50 * (timeLeft / duration);
+                    confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+                    confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+                }, 250);
+                
+                setTimeout(() => {
+                     confetti({
+                        particleCount: 150,
+                        spread: 100,
+                        origin: { y: 0.6 },
+                        colors: ['#fbbf24', '#be185d', '#4c1d95', '#1e3a8a']
+                    });
+                }, 200);
+            });
+        }
     </script>
 </body>
 </html>
